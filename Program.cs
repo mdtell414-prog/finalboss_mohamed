@@ -1,8 +1,10 @@
 ﻿using HotelSystem.Database;
 using HotelSystem.Repositories;
+using HotelSystem.Services;
 
 var database = new DatabaseConnection();
 var customerRepository = new CustomerRepository(database);
+var customerService = new CustomerService(customerRepository);
 
 try
 {

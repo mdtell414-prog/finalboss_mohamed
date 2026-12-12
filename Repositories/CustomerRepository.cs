@@ -4,7 +4,7 @@ using MySqlConnector;
 
 namespace HotelSystem.Repositories
 {
-    public class CustomerRepository
+    public class CustomerRepository : ICustomerRepository
     {
         private readonly DatabaseConnection _database;
 
