@@ -1,0 +1,20 @@
+using HotelSystem.Models;
+using HotelSystem.Repositories;
+
+namespace HotelSystem.Services
+{
+    public class CustomerService
+    {
+        private readonly ICustomerRepository _customerRepository;
+
+        public CustomerService(ICustomerRepository customerRepository)
+        {
+            _customerRepository = customerRepository;
+        }
+
+        public async Task<List<Customer>> GetAllCustomers()
+        {
+            return await _customerRepository.GetAllCustomers();
+        }
+    }
+}
