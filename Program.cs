@@ -1,21 +1,25 @@
 ﻿using HotelSystem.Database;
+using HotelSystem.Repositories;
 
 var database = new DatabaseConnection();
+var customerRepository = new CustomerRepository(database);
 
 try
 {
-    using var connection = database.GetConnection();
-    await connection.OpenAsync();
+    var customers = await customerRepository.GetAllCustomers();
 
-    using var command = connection.CreateCommand();
+    foreach (var customer in customers)
+    {
+        Console.WriteLine($"ID: {customer.Id}");
+        Console.WriteLine($"Name: {customer.Name}");
+        Console.WriteLine($"Phone: {customer.Phone}");
+        Console.WriteLine($"Email: {customer.Email}");
 
-    command.CommandText = "SELECT COUNT(*) FROM Customer;";
-
-    var result = await command.ExecuteScalarAsync();
-
-    Console.WriteLine($"Total customers: {result}");
+        Console.WriteLine("------------------------");
+    }
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"Database error: {ex.Message}");
+    Console.WriteLine($"Error: {ex.Message}");
 }
+
