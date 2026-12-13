@@ -9,12 +9,17 @@ var roomService = new RoomService(roomRepository);
 
 try
 {
-    var rooms = await roomService.GetAllRooms();
-    Console.WriteLine("All rooms:");
+    var room = await roomService.GetRoomById(1);
 
-    foreach (var room in rooms)
+    if (room != null)
     {
-        Console.WriteLine($"ID: {room.Id}, Room: {room.RoomNumber}, Room Type ID: {room.RoomTypeId}, Active: {room.IsActive}");
+        Console.WriteLine($"Room: {room.RoomNumber}");
+        Console.WriteLine($"Type: {room.RoomTypeName}");
+        Console.WriteLine($"Price: {room.StandardPrice}");
+    }
+    else
+    {
+        Console.WriteLine($"Room not found.");
     }
 }
 catch (Exception ex)

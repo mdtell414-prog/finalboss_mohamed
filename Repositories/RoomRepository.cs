@@ -19,7 +19,16 @@ namespace HotelSystem.Repositories
             using var connection = _database.GetConnection();
             await connection.OpenAsync();
 
-            const string query = "SELECT id,room_number,room_type_id,is_active FROM Room";
+            const string query = @"SELECT 
+            Room.id,
+            Room.room_number,
+            Room.room_type_id,
+            Room.is_active,
+            RoomType.type_name,
+            RoomType.standard_price
+            FROM Room
+            JOIN RoomType ON Room.room_type_id = RoomType.id";
+
             using var command = new MySqlCommand(query, connection);
             using var reader = await command.ExecuteReaderAsync();
 
@@ -30,7 +39,9 @@ namespace HotelSystem.Repositories
                     Id = reader.GetInt32("id"),
                     RoomNumber = reader.GetString("room_number"),
                     RoomTypeId = reader.GetInt32("room_type_id"),
-                    IsActive = reader.GetBoolean("is_active")
+                    IsActive = reader.GetBoolean("is_active"),
+                    RoomTypeName = reader.GetString("type_name"),
+                    StandardPrice = reader.GetDecimal("standard_price")
                 });
             }
             return rooms;
@@ -41,7 +52,17 @@ namespace HotelSystem.Repositories
             using var connection = _database.GetConnection();
             await connection.OpenAsync();
 
-            const string query = "SELECT id,room_number,room_type_id,is_active FROM Room WHERE id = @id";
+            const string query = @"SELECT 
+            Room.id,
+            Room.room_number,
+            Room.room_type_id,
+            Room.is_active,
+            RoomType.type_name,
+            RoomType.standard_price
+            FROM Room
+            JOIN RoomType ON Room.room_type_id = RoomType.id
+            WHERE Room.id = @id";
+
             using var command = new MySqlCommand(query, connection);
             command.Parameters.AddWithValue("@id", id);
             using var reader = await command.ExecuteReaderAsync();
@@ -53,7 +74,9 @@ namespace HotelSystem.Repositories
                     Id = reader.GetInt32("id"),
                     RoomNumber = reader.GetString("room_number"),
                     RoomTypeId = reader.GetInt32("room_type_id"),
-                    IsActive = reader.GetBoolean("is_active")
+                    IsActive = reader.GetBoolean("is_active"),
+                    RoomTypeName = reader.GetString("type_name"),
+                    StandardPrice = reader.GetDecimal("standard_price")
                 };
             }
 
