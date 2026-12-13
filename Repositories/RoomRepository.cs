@@ -1,0 +1,63 @@
+using HotelSystem.Database;
+using HotelSystem.Models;
+using MySqlConnector;
+
+namespace HotelSystem.Repositories
+{
+    public class RoomRepository : IRoomRepository
+    {
+        private readonly DatabaseConnection _database;
+
+        public RoomRepository(DatabaseConnection database)
+        {
+            _database = database;
+        }
+
+        public async Task<List<Room>> GetAllRooms()
+        {
+            var rooms = new List<Room>();
+            using var connection = _database.GetConnection();
+            await connection.OpenAsync();
+
+            const string query = "SELECT id,room_number,room_type_id,is_active FROM Room";
+            using var command = new MySqlCommand(query, connection);
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                rooms.Add(new Room
+                {
+                    Id = reader.GetInt32("Id"),
+                    RoomNumber = reader.GetString("RoomNumber"),
+                    RoomTypeId = reader.GetInt32("RoomTypeId"),
+                    IsActive = reader.GetBoolean("IsActive")
+                });
+            }
+            return rooms;
+        }
+
+        public async Task<Room?> GetRoomById(int id)
+        {
+            using var connection = _database.GetConnection();
+            await connection.OpenAsync();
+
+            const string query = "SELECT id,room_number,room_type_id,is_active FROM Room WHERE id = @id";
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@id", id);
+            using var reader = await command.ExecuteReaderAsync();
+
+            if (await reader.ReadAsync())
+            {
+                return new Room
+                {
+                    Id = reader.GetInt32("Id"),
+                    RoomNumber = reader.GetString("RoomNumber"),
+                    RoomTypeId = reader.GetInt32("RoomTypeId"),
+                    IsActive = reader.GetBoolean("IsActive")
+                };
+            }
+
+            return null;
+        }
+    }
+}
