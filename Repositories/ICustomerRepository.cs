@@ -7,5 +7,7 @@ namespace HotelSystem.Repositories
     public interface ICustomerRepository
     {
         Task<List<Customer>> GetAllCustomers();
+
+        Task<Customer?> GetCustomerById(int id);
     }
 }

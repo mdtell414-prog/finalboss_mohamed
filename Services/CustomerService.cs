@@ -16,5 +16,10 @@ namespace HotelSystem.Services
         {
             return await _customerRepository.GetAllCustomers();
         }
+
+        public async Task<Customer?> GetCustomerById(int id)
+        {
+            return await _customerRepository.GetCustomerById(id);
+        }
     }
 }

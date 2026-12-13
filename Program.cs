@@ -8,16 +8,19 @@ var customerService = new CustomerService(customerRepository);
 
 try
 {
-    var customers = await customerRepository.GetAllCustomers();
+    int customerId = 1;
+    var customer = await customerRepository.GetCustomerById(customerId);
 
-    foreach (var customer in customers)
+    if (customer != null)
     {
         Console.WriteLine($"ID: {customer.Id}");
         Console.WriteLine($"Name: {customer.Name}");
         Console.WriteLine($"Phone: {customer.Phone}");
         Console.WriteLine($"Email: {customer.Email}");
-
-        Console.WriteLine("------------------------");
+    }
+    else
+    {
+        Console.WriteLine("Customer not found.");
     }
 }
 catch (Exception ex)

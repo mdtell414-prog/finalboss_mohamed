@@ -31,9 +31,35 @@ namespace HotelSystem.Repositories
                 customer.Name = reader.GetString("name");
                 customer.Phone = reader.GetString("phone");
                 customer.Email = reader.GetString("email");
+
                 customers.Add(customer);
             }
+
             return customers;
+        }
+
+        public async Task<Customer?> GetCustomerById(int id)
+        {
+            using var connection = _database.GetConnection();
+
+            await connection.OpenAsync();
+
+            string sql = "SELECT id, name, phone, email FROM Customer WHERE id = @id";
+            using var command = new MySqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@id", id);
+            using var reader = await command.ExecuteReaderAsync();
+            if (await reader.ReadAsync())
+            {
+                Customer customer = new Customer();
+                customer.Id = reader.GetInt32("id");
+                customer.Name = reader.GetString("name");
+                customer.Phone = reader.GetString("phone");
+                customer.Email = reader.GetString("email");
+
+                return customer;
+            }
+
+            return null;
         }
     }
 }
