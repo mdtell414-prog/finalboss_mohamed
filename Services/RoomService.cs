@@ -31,4 +31,9 @@ public class RoomService
     {
         await _roomRepository.UpdateRoom(room);
     }
+
+    public async Task DeleteRoom(int id)
+    {
+        await _roomRepository.DeleteRoom(id);
+    }
 }

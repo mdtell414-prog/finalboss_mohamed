@@ -27,7 +27,7 @@ namespace HotelSystem.Repositories
             {
                 rooms.Add(new Room
                 {
-                    Id = reader.GetInt32("Id"),
+                    Id = reader.GetInt32("id"),
                     RoomNumber = reader.GetString("room_number"),
                     RoomTypeId = reader.GetInt32("room_type_id"),
                     IsActive = reader.GetBoolean("is_active")
@@ -84,6 +84,17 @@ namespace HotelSystem.Repositories
             command.Parameters.AddWithValue("@room_number", room.RoomNumber);
             command.Parameters.AddWithValue("@room_type_id", room.RoomTypeId);
             command.Parameters.AddWithValue("@is_active", room.IsActive);
+            await command.ExecuteNonQueryAsync();
+        }
+
+        public async Task DeleteRoom(int id)
+        {
+            using var connection = _database.GetConnection();
+            await connection.OpenAsync();
+
+            const string query = "DELETE FROM Room WHERE id = @id";
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@id", id);
             await command.ExecuteNonQueryAsync();
         }
     }

@@ -8,4 +8,5 @@ public interface IRoomRepository
     Task<Room?> GetRoomById(int id);
     Task AddRoom(Room room);
     Task UpdateRoom(Room room);
+    Task DeleteRoom(int id);
 }

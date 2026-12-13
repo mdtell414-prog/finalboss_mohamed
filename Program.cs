@@ -11,6 +11,7 @@ try
 {
     var rooms = await roomService.GetAllRooms();
     Console.WriteLine("All rooms:");
+
     foreach (var room in rooms)
     {
         Console.WriteLine($"ID: {room.Id}, Room: {room.RoomNumber}, Room Type ID: {room.RoomTypeId}, Active: {room.IsActive}");
