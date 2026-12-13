@@ -90,5 +90,15 @@ namespace HotelSystem.Repositories
             command.Parameters.AddWithValue("@email", customer.Email);
             await command.ExecuteNonQueryAsync();
         }
+
+        public async Task DeleteCustomer(int id)
+        {
+            using var connection = _database.GetConnection();
+            await connection.OpenAsync();
+            string sql = "DELETE FROM Customer WHERE id = @id";
+            using var command = new MySqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@id", id);
+            await command.ExecuteNonQueryAsync();
+        }
     }
 }

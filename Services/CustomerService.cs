@@ -31,5 +31,10 @@ namespace HotelSystem.Services
         {
             await _customerRepository.UpdateCustomer(customer);
         }
+
+        public async Task DeleteCustomer(int id)
+        {
+            await _customerRepository.DeleteCustomer(id);
+        }
     }
 }

@@ -11,23 +11,13 @@ try
 {
     var customer = await customerService.GetCustomerById(4);
 
-    if (customer != null)
+    if (customer == null)
     {
-        customer.Name = "John Doe Updated";
-        customer.Phone = "0700005555";
-
-        await customerService.UpdateCustomer(customer);
-
-        var updatedCustomer = await customerService.GetCustomerById(4);
-
-        Console.WriteLine($"ID: {updatedCustomer?.Id}");
-        Console.WriteLine($"Name: {updatedCustomer?.Name}");
-        Console.WriteLine($"Phone: {updatedCustomer?.Phone}");
-        Console.WriteLine($"Email: {updatedCustomer?.Email}");
+        Console.WriteLine("Customer not found. Deletion confirmed!");
     }
     else
     {
-        Console.WriteLine("Customer not found.");
+        Console.WriteLine("Customer still exists.");
     }
 }
 catch (Exception ex)
