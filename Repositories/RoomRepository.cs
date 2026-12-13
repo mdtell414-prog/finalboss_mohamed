@@ -59,5 +59,18 @@ namespace HotelSystem.Repositories
 
             return null;
         }
+
+        public async Task AddRoom(Room room)
+        {
+            using var connection = _database.GetConnection();
+            await connection.OpenAsync();
+
+            const string query = "INSERT INTO Room (room_number, room_type_id, is_active) VALUES (@room_number, @room_type_id, @is_active)";
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@room_number", room.RoomNumber);
+            command.Parameters.AddWithValue("@room_type_id", room.RoomTypeId);
+            command.Parameters.AddWithValue("@is_active", room.IsActive);
+            await command.ExecuteNonQueryAsync();
+        }
     }
 }

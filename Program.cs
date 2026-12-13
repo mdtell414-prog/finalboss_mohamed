@@ -1,4 +1,5 @@
 ﻿using HotelSystem.Database;
+using HotelSystem.Models;
 using HotelSystem.Repositories;
 using HotelSystem.Services;
 
@@ -28,6 +29,13 @@ try
     else
     {
         Console.WriteLine("No rooms found.");
+    }
+
+    var updatedRooms = await roomService.GetAllRooms();
+
+    foreach (var room in updatedRooms)
+    {
+        Console.WriteLine($"Room: {room.RoomNumber}");
     }
 }
 catch (Exception ex)

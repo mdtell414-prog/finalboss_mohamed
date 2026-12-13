@@ -21,4 +21,9 @@ public class RoomService
     {
         return await _roomRepository.GetRoomById(id);
     }
+
+    public async Task AddRoom(Room room)
+    {
+        await _roomRepository.AddRoom(room);
+    }
 }
