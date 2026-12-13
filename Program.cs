@@ -9,17 +9,25 @@ var customerService = new CustomerService(customerRepository);
 
 try
 {
-    var customers = await customerService.GetAllCustomers();
+    var customer = await customerService.GetCustomerById(4);
 
-    foreach (var customer in customers)
+    if (customer != null)
     {
-        if (customer.Email == "john.doe@example.com")
-        {
-            Console.WriteLine($"ID: {customer.Id}");
-            Console.WriteLine($"Name: {customer.Name}");
-            Console.WriteLine($"Phone: {customer.Phone}");
-            Console.WriteLine($"Email: {customer.Email}");
-        }
+        customer.Name = "John Doe Updated";
+        customer.Phone = "0700005555";
+
+        await customerService.UpdateCustomer(customer);
+
+        var updatedCustomer = await customerService.GetCustomerById(4);
+
+        Console.WriteLine($"ID: {updatedCustomer?.Id}");
+        Console.WriteLine($"Name: {updatedCustomer?.Name}");
+        Console.WriteLine($"Phone: {updatedCustomer?.Phone}");
+        Console.WriteLine($"Email: {updatedCustomer?.Email}");
+    }
+    else
+    {
+        Console.WriteLine("Customer not found.");
     }
 }
 catch (Exception ex)

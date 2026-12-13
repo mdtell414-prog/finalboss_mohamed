@@ -75,5 +75,20 @@ namespace HotelSystem.Repositories
             command.Parameters.AddWithValue("@email", customer.Email);
             await command.ExecuteNonQueryAsync();
         }
+
+        public async Task UpdateCustomer(Customer customer)
+        {
+            using var connection = _database.GetConnection();
+
+            await connection.OpenAsync();
+
+            string sql = "UPDATE Customer SET name = @name, phone = @phone, email = @email WHERE id = @id";
+            using var command = new MySqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@id", customer.Id);
+            command.Parameters.AddWithValue("@name", customer.Name);
+            command.Parameters.AddWithValue("@phone", customer.Phone);
+            command.Parameters.AddWithValue("@email", customer.Email);
+            await command.ExecuteNonQueryAsync();
+        }
     }
 }

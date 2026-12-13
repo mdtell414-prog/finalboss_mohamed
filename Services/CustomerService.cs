@@ -26,5 +26,10 @@ namespace HotelSystem.Services
         {
             await _customerRepository.AddCustomer(customer);
         }
+
+        public async Task UpdateCustomer(Customer customer)
+        {
+            await _customerRepository.UpdateCustomer(customer);
+        }
     }
 }
