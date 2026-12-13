@@ -50,7 +50,7 @@ namespace HotelSystem.Repositories
             {
                 return new Room
                 {
-                    Id = reader.GetInt32("Id"),
+                    Id = reader.GetInt32("id"),
                     RoomNumber = reader.GetString("room_number"),
                     RoomTypeId = reader.GetInt32("room_type_id"),
                     IsActive = reader.GetBoolean("is_active")
@@ -67,6 +67,20 @@ namespace HotelSystem.Repositories
 
             const string query = "INSERT INTO Room (room_number, room_type_id, is_active) VALUES (@room_number, @room_type_id, @is_active)";
             using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@room_number", room.RoomNumber);
+            command.Parameters.AddWithValue("@room_type_id", room.RoomTypeId);
+            command.Parameters.AddWithValue("@is_active", room.IsActive);
+            await command.ExecuteNonQueryAsync();
+        }
+
+        public async Task UpdateRoom(Room room)
+        {
+            using var connection = _database.GetConnection();
+            await connection.OpenAsync();
+
+            const string query = "UPDATE Room SET room_number = @room_number, room_type_id = @room_type_id, is_active = @is_active WHERE id = @id";
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@id", room.Id);
             command.Parameters.AddWithValue("@room_number", room.RoomNumber);
             command.Parameters.AddWithValue("@room_type_id", room.RoomTypeId);
             command.Parameters.AddWithValue("@is_active", room.IsActive);

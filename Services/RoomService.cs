@@ -26,4 +26,9 @@ public class RoomService
     {
         await _roomRepository.AddRoom(room);
     }
+
+    public async Task UpdateRoom(Room room)
+    {
+        await _roomRepository.UpdateRoom(room);
+    }
 }
