@@ -1,23 +1,33 @@
 ﻿using HotelSystem.Database;
-using HotelSystem.Models;
 using HotelSystem.Repositories;
 using HotelSystem.Services;
 
 var database = new DatabaseConnection();
-var customerRepository = new CustomerRepository(database);
-var customerService = new CustomerService(customerRepository);
+var roomRepository = new RoomRepository(database);
+var roomService = new RoomService(roomRepository);
 
 try
 {
-    var customer = await customerService.GetCustomerById(4);
+    var rooms = await roomService.GetAllRooms();
+    Console.WriteLine("All rooms:");
 
-    if (customer == null)
+    foreach (var room in rooms)
     {
-        Console.WriteLine("Customer not found. Deletion confirmed!");
+        Console.WriteLine($"ID: {room.Id}, Room: {room.RoomNumber}, Room Type ID: {room.RoomTypeId}, Active: {room.IsActive}");
+    }
+
+    if (rooms.Count > 0)
+    {
+        var room = await roomService.GetRoomById(rooms[0].Id);
+        if (room != null)
+        {
+            Console.WriteLine("\nRoom found:");
+            Console.WriteLine($"Room number: {room.RoomNumber}");
+        }
     }
     else
     {
-        Console.WriteLine("Customer still exists.");
+        Console.WriteLine("No rooms found.");
     }
 }
 catch (Exception ex)

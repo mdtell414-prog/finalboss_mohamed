@@ -28,9 +28,9 @@ namespace HotelSystem.Repositories
                 rooms.Add(new Room
                 {
                     Id = reader.GetInt32("Id"),
-                    RoomNumber = reader.GetString("RoomNumber"),
-                    RoomTypeId = reader.GetInt32("RoomTypeId"),
-                    IsActive = reader.GetBoolean("IsActive")
+                    RoomNumber = reader.GetString("room_number"),
+                    RoomTypeId = reader.GetInt32("room_type_id"),
+                    IsActive = reader.GetBoolean("is_active")
                 });
             }
             return rooms;
@@ -51,9 +51,9 @@ namespace HotelSystem.Repositories
                 return new Room
                 {
                     Id = reader.GetInt32("Id"),
-                    RoomNumber = reader.GetString("RoomNumber"),
-                    RoomTypeId = reader.GetInt32("RoomTypeId"),
-                    IsActive = reader.GetBoolean("IsActive")
+                    RoomNumber = reader.GetString("room_number"),
+                    RoomTypeId = reader.GetInt32("room_type_id"),
+                    IsActive = reader.GetBoolean("is_active")
                 };
             }
 

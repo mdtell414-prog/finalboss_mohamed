@@ -11,4 +11,14 @@ public class RoomService
     {
         _roomRepository = roomRepository;
     }
+
+    public async Task<List<Room>> GetAllRooms()
+    {
+        return await _roomRepository.GetAllRooms();
+    }
+
+    public async Task<Room?> GetRoomById(int id)
+    {
+        return await _roomRepository.GetRoomById(id);
+    }
 }
