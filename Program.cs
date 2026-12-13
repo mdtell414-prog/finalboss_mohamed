@@ -1,4 +1,5 @@
 ﻿using HotelSystem.Database;
+using HotelSystem.Models;
 using HotelSystem.Repositories;
 using HotelSystem.Services;
 
@@ -8,23 +9,20 @@ var customerService = new CustomerService(customerRepository);
 
 try
 {
-    int customerId = 1;
-    var customer = await customerRepository.GetCustomerById(customerId);
+    var customers = await customerService.GetAllCustomers();
 
-    if (customer != null)
+    foreach (var customer in customers)
     {
-        Console.WriteLine($"ID: {customer.Id}");
-        Console.WriteLine($"Name: {customer.Name}");
-        Console.WriteLine($"Phone: {customer.Phone}");
-        Console.WriteLine($"Email: {customer.Email}");
-    }
-    else
-    {
-        Console.WriteLine("Customer not found.");
+        if (customer.Email == "john.doe@example.com")
+        {
+            Console.WriteLine($"ID: {customer.Id}");
+            Console.WriteLine($"Name: {customer.Name}");
+            Console.WriteLine($"Phone: {customer.Phone}");
+            Console.WriteLine($"Email: {customer.Email}");
+        }
     }
 }
 catch (Exception ex)
 {
     Console.WriteLine($"Error: {ex.Message}");
 }
-

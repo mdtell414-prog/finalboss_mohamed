@@ -61,5 +61,19 @@ namespace HotelSystem.Repositories
 
             return null;
         }
+
+        public async Task AddCustomer(Customer customer)
+        {
+            using var connection = _database.GetConnection();
+
+            await connection.OpenAsync();
+
+            string sql = "INSERT INTO Customer (name, phone, email) VALUES (@name, @phone, @email)";
+            using var command = new MySqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@name", customer.Name);
+            command.Parameters.AddWithValue("@phone", customer.Phone);
+            command.Parameters.AddWithValue("@email", customer.Email);
+            await command.ExecuteNonQueryAsync();
+        }
     }
 }
