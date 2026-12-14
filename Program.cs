@@ -104,6 +104,17 @@ try
     {
         Console.WriteLine($"Capacity test passed: {ex.Message}");
     }
+
+    Console.WriteLine();
+
+    await bookingService.CheckInBooking(6);
+    Console.WriteLine("Check-in successful.");
+
+    await bookingService.CheckOutBooking(6);
+    Console.WriteLine("Check-out successful.");
+
+    var updatedBooking = await bookingService.GetBookingById(6);
+    Console.WriteLine($"Booking 6 status: {updatedBooking?.Status}");
 }
 catch (Exception ex)
 {

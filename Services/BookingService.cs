@@ -78,6 +78,32 @@ public class BookingService
         await _bookingRepository.UpdateBooking(booking);
     }
 
+    public async Task CheckInBooking(int id)
+    {
+        var booking = await _bookingRepository.GetBookingById(id);
+
+        if (booking == null)
+            throw new InvalidOperationException("Booking does not exist.");
+
+        if (booking.Status != "Confirmed")
+            throw new InvalidOperationException("Only confirmed bookings can be checked in.");
+
+        booking.Status = "CheckedIn";
+        await _bookingRepository.UpdateBooking(booking);
+    }
+    public async Task CheckOutBooking(int id)
+    {
+        var booking = await _bookingRepository.GetBookingById(id);
+        if (booking == null)
+            throw new InvalidOperationException("Booking does not exist.");
+
+        if (booking.Status != "CheckedIn")
+            throw new InvalidOperationException("Only checked-in bookings can be checked out.");
+
+        booking.Status = "Completed";
+        await _bookingRepository.UpdateBooking(booking);
+    }
+
     public async Task DeleteBooking(int id)
     {
         await _bookingRepository.DeleteBooking(id);
