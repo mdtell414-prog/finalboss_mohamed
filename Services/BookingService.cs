@@ -26,12 +26,31 @@ public class BookingService
     public async Task AddBooking(Booking booking)
     {
         ValidateBooking(booking);
+
+        bool isAvailable = await _bookingRepository.IsRoomAvailable(
+        booking.RoomId,
+        booking.CheckInDate,
+        booking.CheckOutDate);
+
+        if (!isAvailable)
+            throw new InvalidOperationException("Room is not available for the selected dates.");
+
         await _bookingRepository.AddBooking(booking);
     }
 
     public async Task UpdateBooking(Booking booking)
     {
         ValidateBooking(booking);
+
+        bool isAvailable = await _bookingRepository.IsRoomAvailable(
+        booking.RoomId,
+        booking.CheckInDate,
+        booking.CheckOutDate,
+        booking.Id);
+
+        if (!isAvailable)
+            throw new InvalidOperationException("Room is not available for the selected dates.");
+
         await _bookingRepository.UpdateBooking(booking);
     }
 

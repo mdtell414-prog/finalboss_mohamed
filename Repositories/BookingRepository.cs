@@ -147,7 +147,6 @@ public class BookingRepository : IBookingRepository
         await command.ExecuteNonQueryAsync();
     }
 
-
     public async Task DeleteBooking(int id)
     {
         using var connection = _database.GetConnection();
@@ -159,5 +158,35 @@ public class BookingRepository : IBookingRepository
         command.Parameters.AddWithValue("@id", id);
 
         await command.ExecuteNonQueryAsync();
+    }
+
+    public async Task<bool> IsRoomAvailable(
+int roomId,
+DateTime checkInDate,
+DateTime checkOutDate,
+int? excludeBookingId = null)
+    {
+        using var connection = _database.GetConnection();
+        await connection.OpenAsync();
+
+        const string query = @"
+SELECT COUNT(*)
+FROM Booking
+WHERE room_id = @roomId
+AND check_in_date < @checkOutDate
+AND check_out_date > @checkInDate
+AND (@excludeBookingId IS NULL OR id <> @excludeBookingId)";
+
+        using var command = new MySqlCommand(query, connection);
+
+        command.Parameters.AddWithValue("@roomId", roomId);
+        command.Parameters.AddWithValue("@checkInDate", checkInDate);
+        command.Parameters.AddWithValue("@checkOutDate", checkOutDate);
+        command.Parameters.AddWithValue("@excludeBookingId",
+        excludeBookingId.HasValue ? excludeBookingId.Value : DBNull.Value);
+
+        var count = Convert.ToInt32(await command.ExecuteScalarAsync());
+
+        return count == 0;
     }
 }

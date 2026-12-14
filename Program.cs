@@ -111,6 +111,26 @@ try
     {
         Console.WriteLine($"Validation error: {ex.Message}");
     }
+
+    try
+    {
+        var duplicateBooking = new Booking
+        {
+            CustomerId = 1,
+            RoomId = 5,
+            CheckInDate = new DateTime(2027, 1, 1),
+            CheckOutDate = new DateTime(2027, 1, 3),
+            NumberOfGuests = 1,
+            PricePerNight = 2000,
+            Status = "Confirmed"
+        };
+
+        await bookingService.AddBooking(duplicateBooking);
+    }
+    catch (InvalidOperationException ex)
+    {
+        Console.WriteLine($"Availability error: {ex.Message}");
+    }
 }
 catch (Exception ex)
 {
