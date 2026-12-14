@@ -12,6 +12,9 @@ var roomService = new RoomService(roomRepository);
 var bookingRepository = new BookingRepository(database);
 var bookingService = new BookingService(bookingRepository, roomService);
 
+var reviewRepository = new ReviewRepository(database);
+var reviewService = new ReviewService(reviewRepository);
+
 try
 {
     var room = await roomService.GetRoomById(1);
@@ -107,15 +110,51 @@ try
 
     Console.WriteLine();
 
-    await bookingService.CheckInBooking(6);
-    Console.WriteLine("Check-in successful.");
-
-    await bookingService.CheckOutBooking(6);
-    Console.WriteLine("Check-out successful.");
+    Console.WriteLine("Booking check-in and check-out tests were completed earlier.");
 
     var updatedBooking = await bookingService.GetBookingById(6);
     Console.WriteLine($"Booking 6 status: {updatedBooking?.Status}");
+
+    var reviews = await reviewService.GetAllReviews();
+
+    if (!reviews.Any(r => r.BookingId == 6))
+    {
+        var newReview = new Review
+        {
+            BookingId = 6,
+            Rating = 4,
+            Comment = "Very good service.",
+            ReviewDate = DateTime.Today
+        };
+
+        await reviewService.AddReview(newReview);
+        Console.WriteLine("Review added successfully.");
+    }
+    else
+    {
+        Console.WriteLine("Review for booking 6 already exists.");
+    }
+
+    reviews = await reviewService.GetAllReviews();
+
+    Console.WriteLine("All Reviews:");
+
+    foreach (var review in reviews)
+    {
+        Console.WriteLine(
+        $"Review ID: {review.Id}, Booking ID: {review.BookingId}, Rating: {review.Rating}, Comment: {review.Comment}");
+    }
+
+    Console.WriteLine("All Reviews:");
+
+    foreach (var review in reviews)
+    {
+        Console.WriteLine(
+            $"Review ID: {review.Id}, Booking ID: {review.BookingId}, Rating: {review.Rating}, Comment: {review.Comment}");
+    }
 }
+
+
 catch (Exception ex)
 {
     Console.WriteLine($"Error: {ex.Message}");
