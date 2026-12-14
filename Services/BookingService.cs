@@ -7,10 +7,12 @@ namespace HotelSystem.Services;
 public class BookingService
 {
     private readonly IBookingRepository _bookingRepository;
+    private readonly RoomService _roomService;
 
-    public BookingService(IBookingRepository bookingRepository)
+    public BookingService(IBookingRepository bookingRepository, RoomService roomService)
     {
         _bookingRepository = bookingRepository;
+        _roomService = roomService;
     }
 
     public async Task<List<Booking>> GetAllBookings()
@@ -27,6 +29,17 @@ public class BookingService
     {
         ValidateBooking(booking);
 
+        var room = await _roomService.GetRoomById(booking.RoomId);
+
+        if (room == null)
+            throw new InvalidOperationException("Room does not exist.");
+
+        if (!room.IsActive)
+            throw new InvalidOperationException("Room is not active.");
+
+        if (booking.NumberOfGuests > room.Capacity)
+            throw new InvalidOperationException("Number of guests exceeds room capacity.");
+
         bool isAvailable = await _bookingRepository.IsRoomAvailable(
         booking.RoomId,
         booking.CheckInDate,
@@ -41,6 +54,17 @@ public class BookingService
     public async Task UpdateBooking(Booking booking)
     {
         ValidateBooking(booking);
+
+        var room = await _roomService.GetRoomById(booking.RoomId);
+
+        if (room == null)
+            throw new InvalidOperationException("Room does not exist.");
+
+        if (!room.IsActive)
+            throw new InvalidOperationException("Room is not active.");
+
+        if (booking.NumberOfGuests > room.Capacity)
+            throw new InvalidOperationException("Number of guests exceeds room capacity.");
 
         bool isAvailable = await _bookingRepository.IsRoomAvailable(
         booking.RoomId,

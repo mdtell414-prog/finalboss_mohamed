@@ -1,4 +1,5 @@
-﻿using HotelSystem.Database;
+﻿
+using HotelSystem.Database;
 using HotelSystem.Models;
 using HotelSystem.Repositories;
 using HotelSystem.Services;
@@ -9,7 +10,7 @@ var roomRepository = new RoomRepository(database);
 var roomService = new RoomService(roomRepository);
 
 var bookingRepository = new BookingRepository(database);
-var bookingService = new BookingService(bookingRepository);
+var bookingService = new BookingService(bookingRepository, roomService);
 
 try
 {
@@ -22,10 +23,13 @@ try
         Console.WriteLine($"Type: {room.RoomTypeName}");
         Console.WriteLine($"Price: {room.StandardPrice}");
     }
-    else
-    {
-        Console.WriteLine("Room not found.");
-    }
+
+    Console.WriteLine();
+
+    var roomFive = await roomService.GetRoomById(5);
+
+    if (roomFive != null)
+        Console.WriteLine($"Room 5 capacity: {roomFive.Capacity}");
 
     Console.WriteLine();
 
@@ -41,58 +45,6 @@ try
 
     Console.WriteLine();
 
-    var selectdBooking = await bookingService.GetBookingById(2);
-
-    if (selectdBooking != null)
-    {
-        Console.WriteLine($"Found Booking: {selectdBooking.Id}");
-        Console.WriteLine($"Customer ID: {selectdBooking.CustomerId}");
-        Console.WriteLine($"Room ID: {selectdBooking.RoomId}");
-        Console.WriteLine($"Status: {selectdBooking.Status}");
-    }
-    else
-    {
-        Console.WriteLine("Booking not found.");
-    }
-
-    var bookingsAfterAdd = await bookingService.GetAllBookings();
-
-    foreach (var booking in bookingsAfterAdd)
-    {
-        Console.WriteLine(
-        $"Booking ID: {booking.Id}, Customer ID: {booking.CustomerId}, Room ID: {booking.RoomId}, Status: {booking.Status}");
-    }
-
-    var bookingToUpdate = await bookingService.GetBookingById(6);
-
-    if (bookingToUpdate != null)
-    {
-        bookingToUpdate.PricePerNight = 2100;
-
-        await bookingService.UpdateBooking(bookingToUpdate);
-
-        Console.WriteLine("Booking updated successfully!");
-        Console.WriteLine($"New price: {bookingToUpdate.PricePerNight}");
-    }
-
-    var updatedBooking = await bookingService.GetBookingById(6);
-
-    if (updatedBooking != null)
-    {
-        Console.WriteLine($"Verified price: {updatedBooking.PricePerNight}");
-    }
-
-    await bookingService.DeleteBooking(5);
-
-    Console.WriteLine("Booking deleted successfully!");
-
-    var deletedBooking = await bookingService.GetBookingById(5);
-
-    if (deletedBooking == null)
-    {
-        Console.WriteLine("Verified: Booking no longer exists.");
-    }
-
     try
     {
         var invalidBooking = new Booking
@@ -102,14 +54,15 @@ try
             CheckInDate = new DateTime(2027, 1, 5),
             CheckOutDate = new DateTime(2027, 1, 3),
             NumberOfGuests = 1,
-            PricePerNight = 2000
+            PricePerNight = 2000,
+            Status = "Confirmed"
         };
 
         await bookingService.AddBooking(invalidBooking);
     }
     catch (ArgumentException ex)
     {
-        Console.WriteLine($"Validation error: {ex.Message}");
+        Console.WriteLine($"Validation test passed: {ex.Message}");
     }
 
     try
@@ -129,7 +82,27 @@ try
     }
     catch (InvalidOperationException ex)
     {
-        Console.WriteLine($"Availability error: {ex.Message}");
+        Console.WriteLine($"Availability test passed: {ex.Message}");
+    }
+
+    try
+    {
+        var invalidCapacityBooking = new Booking
+        {
+            CustomerId = 1,
+            RoomId = 5,
+            CheckInDate = new DateTime(2027, 1, 4),
+            CheckOutDate = new DateTime(2027, 1, 6),
+            NumberOfGuests = 5,
+            PricePerNight = 2000,
+            Status = "Confirmed"
+        };
+
+        await bookingService.AddBooking(invalidCapacityBooking);
+    }
+    catch (InvalidOperationException ex)
+    {
+        Console.WriteLine($"Capacity test passed: {ex.Message}");
     }
 }
 catch (Exception ex)

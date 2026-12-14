@@ -8,4 +8,5 @@ public class Room
     public bool IsActive { get; set; }
     public string RoomTypeName { get; set; } = "";
     public decimal StandardPrice { get; set; }
+    public int Capacity { get; set; }
 }

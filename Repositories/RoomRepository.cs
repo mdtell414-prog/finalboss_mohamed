@@ -25,7 +25,8 @@ namespace HotelSystem.Repositories
             Room.room_type_id,
             Room.is_active,
             RoomType.type_name,
-            RoomType.standard_price
+            RoomType.standard_price,
+            RoomType.capacity
             FROM Room
             JOIN RoomType ON Room.room_type_id = RoomType.id";
 
@@ -41,7 +42,8 @@ namespace HotelSystem.Repositories
                     RoomTypeId = reader.GetInt32("room_type_id"),
                     IsActive = reader.GetBoolean("is_active"),
                     RoomTypeName = reader.GetString("type_name"),
-                    StandardPrice = reader.GetDecimal("standard_price")
+                    StandardPrice = reader.GetDecimal("standard_price"),
+                    Capacity = reader.GetInt32("capacity")
                 });
             }
             return rooms;
@@ -58,7 +60,8 @@ namespace HotelSystem.Repositories
             Room.room_type_id,
             Room.is_active,
             RoomType.type_name,
-            RoomType.standard_price
+            RoomType.standard_price,
+            RoomType.capacity
             FROM Room
             JOIN RoomType ON Room.room_type_id = RoomType.id
             WHERE Room.id = @id";
@@ -76,7 +79,8 @@ namespace HotelSystem.Repositories
                     RoomTypeId = reader.GetInt32("room_type_id"),
                     IsActive = reader.GetBoolean("is_active"),
                     RoomTypeName = reader.GetString("type_name"),
-                    StandardPrice = reader.GetDecimal("standard_price")
+                    StandardPrice = reader.GetDecimal("standard_price"),
+                    Capacity = reader.GetInt32("capacity")
                 };
             }
 
