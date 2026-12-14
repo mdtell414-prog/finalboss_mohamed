@@ -92,6 +92,25 @@ try
     {
         Console.WriteLine("Verified: Booking no longer exists.");
     }
+
+    try
+    {
+        var invalidBooking = new Booking
+        {
+            CustomerId = 1,
+            RoomId = 5,
+            CheckInDate = new DateTime(2027, 1, 5),
+            CheckOutDate = new DateTime(2027, 1, 3),
+            NumberOfGuests = 1,
+            PricePerNight = 2000
+        };
+
+        await bookingService.AddBooking(invalidBooking);
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"Validation error: {ex.Message}");
+    }
 }
 catch (Exception ex)
 {

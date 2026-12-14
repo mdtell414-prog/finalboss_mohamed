@@ -25,16 +25,24 @@ public class BookingService
 
     public async Task AddBooking(Booking booking)
     {
+        ValidateBooking(booking);
         await _bookingRepository.AddBooking(booking);
     }
 
     public async Task UpdateBooking(Booking booking)
     {
+        ValidateBooking(booking);
         await _bookingRepository.UpdateBooking(booking);
     }
 
     public async Task DeleteBooking(int id)
     {
         await _bookingRepository.DeleteBooking(id);
+    }
+
+    private void ValidateBooking(Booking booking)
+    {
+        if (booking.CustomerId <= 0 || booking.RoomId <= 0)
+            throw new ArgumentException("Customer ID and Room ID must be valid."); if (booking.CheckInDate >= booking.CheckOutDate) throw new ArgumentException("Check-out date must be after check-in date."); if (booking.NumberOfGuests <= 0) throw new ArgumentException("Number of guests must be greater than zero."); if (booking.PricePerNight <= 0) throw new ArgumentException("Price per night must be greater than zero.");
     }
 }
