@@ -6,6 +6,9 @@ using HotelSystem.Services;
 
 var database = new DatabaseConnection();
 
+var customerRepository = new CustomerRepository(database);
+var customerService = new CustomerService(customerRepository);
+
 var roomRepository = new RoomRepository(database);
 var roomService = new RoomService(roomRepository);
 
@@ -17,6 +20,18 @@ var reviewService = new ReviewService(reviewRepository);
 
 try
 {
+    var customers = await customerService.GetAllCustomers();
+
+    Console.WriteLine("All Customers:");
+
+    foreach (var customer in customers)
+    {
+        Console.WriteLine(
+        $"ID: {customer.Id}, Name: {customer.Name}, Phone: {customer.Phone}, Email: {customer.Email}");
+    }
+
+    Console.WriteLine();
+
     var room = await roomService.GetRoomById(1);
 
     if (room != null)
